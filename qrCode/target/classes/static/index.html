@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Fachini - Coleta de Dados</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --fachini-blue: #D32F2F; /* Alterado para vermelho */
+            --fachini-blue-hover: #B71C1C;
+            --fachini-orange: #F26522;
+            --fachini-orange-hover: #D9531E;
+            --bg-light: #F4F6F8;
+            --text-dark: #333333;
+            --text-muted: #777777;
+            --danger: #DC3545;
+            --white: #FFFFFF;
+            --border: #E0E0E0;
+            --primary-red: #D32F2F;
+            --primary-red-hover: #B71C1C;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        body {
+            background-color: #E9ECEF;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            background-color: var(--bg-light);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            position: relative;
+        }
+
+        .header {
+            background-color: var(--fachini-blue);
+            color: var(--white);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            z-index: 10;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 700;
+            font-size: 20px;
+            letter-spacing: 1px;
+        }
+
+        .logo-area span {
+            color: var(--fachini-orange);
+        }
+
+        .scanner-section {
+            padding: 20px;
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .input-group {
+            display: flex;
+            gap: 10px;
+        }
+
+        .input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .input-wrapper i {
+            position: absolute;
+            left: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        #codeInput {
+            width: 100%;
+            padding: 14px 14px 14px 40px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        #codeInput:focus {
+            border-color: var(--fachini-orange);
+        }
+
+        .btn-scan {
+            background-color: var(--fachini-blue);
+            color: var(--white);
+            border: none;
+            border-radius: 8px;
+            width: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .btn-scan:hover {
+            background-color: var(--fachini-blue-hover);
+        }
+
+        .list-section {
+            flex: 1;
+            padding: 20px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .list-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .list-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-muted);
+            text-transform: uppercase;
+        }
+
+        .badge-count {
+            background: var(--fachini-blue);
+            color: var(--white);
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .data-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .data-item {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+            animation: slideIn 0.3s ease-out;
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .item-info {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .item-code {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--fachini-blue);
+            font-family: monospace;
+        }
+
+        .item-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .btn-delete {
+            background: none;
+            border: none;
+            color: var(--danger);
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+
+        .btn-delete:hover {
+            background: #ffebeb;
+        }
+
+        .empty-state {
+            text-align: center;
+            color: var(--text-muted);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .action-section {
+            padding: 20px;
+            background: var(--white);
+            border-top: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background-color: var(--fachini-orange);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--fachini-orange-hover);
+        }
+
+        .btn-primary:disabled {
+            background-color: #cccccc;
+            cursor: not-allowed;
+            opacity: 0.7;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--text-muted);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background-color: #f8f9fa;
+            color: var(--danger);
+            border-color: var(--danger);
+        }
+
+        .toast {
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #28a745;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .toast.show {
+            opacity: 1;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.85);
+            backdrop-filter: blur(4px);
+            z-index: 1000;
+            display: none;
+            flex-direction: column;
+            animation: fadeIn 0.2s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-header {
+            background-color: var(--primary-red);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 18px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+        }
+
+        .btn-close-modal {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            cursor: pointer;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+
+        .btn-close-modal:hover {
+            background: rgba(255,255,255,0.4);
+        }
+
+        .modal-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 20px;
+        }
+
+        .camera-view {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .scan-area {
+            width: 260px;
+            height: 260px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 16px;
+            position: relative;
+            box-shadow: 0 0 0 2000px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+
+        .scan-area::before, .scan-area::after,
+        .scan-area-corners::before, .scan-area-corners::after {
+            content: ''; 
+            position: absolute; 
+            width: 40px; 
+            height: 40px; 
+            border-color: var(--primary-red); 
+            border-style: solid;
+            z-index: 2;
+        }
+        .scan-area::before { top: 0; left: 0; border-width: 4px 0 0 4px; border-top-left-radius: 16px; }
+        .scan-area::after { top: 0; right: 0; border-width: 4px 4px 0 0; border-top-right-radius: 16px; }
+        .scan-area-corners { position: absolute; inset: 0; pointer-events: none; }
+        .scan-area-corners::before { bottom: 0; left: 0; border-width: 0 0 4px 4px; border-bottom-left-radius: 16px; }
+        .scan-area-corners::after { bottom: 0; right: 0; border-width: 0 4px 4px 0; border-bottom-right-radius: 16px; }
+
+        .scan-line {
+            width: 100%;
+            height: 2px;
+            background: var(--primary-red);
+            box-shadow: 0 0 10px 2px var(--primary-red);
+            position: absolute;
+            top: 0;
+            z-index: 1;
+            animation: scan 2.5s infinite linear alternate;
+        }
+
+        @keyframes scan {
+            0% { top: 0; }
+            100% { top: 100%; }
+        }
+
+        .camera-instruction {
+            color: rgba(255,255,255,0.9);
+            margin-top: 30px;
+            text-align: center;
+            font-size: 14px;
+            z-index: 10;
+        }
+
+        .modal-controls {
+            margin-top: 40px;
+            z-index: 10;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-capture {
+            background-color: var(--primary-red);
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(211, 47, 47, 0.4);
+            transition: transform 0.2s, background 0.2s;
+        }
+
+        .btn-capture:hover {
+            background-color: var(--primary-red-hover);
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Toast Notification -->
+        <div id="toast" class="toast">
+            <i data-lucide="check-circle" width="18" height="18"></i>
+            <span id="toastMsg">Operação realizada!</span>
+        </div>
+
+        <!-- Header -->
+        <header class="header">
+            <div class="logo-area">
+                <i data-lucide="truck" width="24" height="24"></i>
+                FACHINI<span>LOG</span>
+            </div>
+            <i data-lucide="menu" width="24" height="24"></i>
+        </header>
+
+        <!-- Scanner Input -->
+        <div class="scanner-section">
+            <form id="scanForm" class="input-group">
+                <div class="input-wrapper">
+                    <i data-lucide="barcode" width="20" height="20"></i>
+                    <input type="text" id="codeInput" placeholder="Aguardar leitura..." autocomplete="off" autofocus>
+                </div>
+                <!-- Botão para simular leitura pela câmera -->
+                <button type="button" class="btn-scan" id="btnSimulateScan" title="Simular Câmara">
+                    <i data-lucide="camera" width="20" height="20"></i>
+                </button>
+            </form>
+            <p style="font-size: 11px; color: var(--text-muted); margin-top: 8px; text-align: center;">
+                Utilize o leitor físico ou digite e pressione Enter.
+            </p>
+        </div>
+
+        <!-- Lista de Dados -->
+        <div class="list-section">
+            <div class="list-header">
+                <span class="list-title">Itens Recolhidos</span>
+                <span class="badge-count" id="itemCount">0</span>
+            </div>
+            
+            <ul class="data-list" id="dataList">
+                <!-- Itens serão renderizados aqui pelo JS -->
+            </ul>
+
+            <div class="empty-state" id="emptyState">
+                <i data-lucide="package-open" width="48" height="48" stroke-width="1.5"></i>
+                <p>Nenhuma etiqueta lida.<br>Inicie a recolha de dados.</p>
+            </div>
+        </div>
+
+        <!-- Ações (API e Limpar) -->
+        <div class="action-section">
+            <button class="btn btn-primary" id="btnSendApi">
+                <i data-lucide="cloud-upload" width="20" height="20"></i>
+                Finalizar e Enviar
+            </button>
+            <button class="btn btn-secondary" id="btnClearAll">
+                <i data-lucide="trash-2" width="20" height="20"></i>
+                Limpar Tudo
+            </button>
+        </div>
+
+        <!-- Modal da Câmera -->
+        <div class="modal-overlay" id="cameraModal">
+            <div class="modal-header">
+                <span style="display:flex; align-items:center; gap:10px;">
+                    <i data-lucide="scan-line" width="20" height="20"></i> Leitura QR / Código
+                </span>
+                <button class="btn-close-modal" id="btnCloseCamera">
+                    <i data-lucide="x" width="20" height="20"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="camera-view">
+                    <div class="scan-area">
+                        <div class="scan-area-corners"></div>
+                        <div class="scan-line"></div>
+                    </div>
+                    <p class="camera-instruction">Posicione o código de barras ou QR Code<br>dentro do quadrado para leitura.</p>
+                </div>
+                <div class="modal-controls">
+                    <button class="btn-capture" id="btnSimulateCapture">
+                        <i data-lucide="camera" width="24" height="24"></i>
+                        Capturar Código
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Inicializa ícones
+        lucide.createIcons();
+
+        // Estado da Aplicação
+        let scannedItems = [];
+        
+        // Elementos do DOM
+        const form = document.getElementById('scanForm');
+        const input = document.getElementById('codeInput');
+        const listContainer = document.getElementById('dataList');
+        const emptyState = document.getElementById('emptyState');
+        const itemCount = document.getElementById('itemCount');
+        const btnSimulateScan = document.getElementById('btnSimulateScan');
+        const btnClearAll = document.getElementById('btnClearAll');
+        const btnSendApi = document.getElementById('btnSendApi');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+
+        // Elementos do Modal da Câmera
+        const cameraModal = document.getElementById('cameraModal');
+        const btnCloseCamera = document.getElementById('btnCloseCamera');
+        const btnSimulateCapture = document.getElementById('btnSimulateCapture');
+
+        // Função para mostrar notificação rápida
+        function showToast(message, type = 'success') {
+            toastMsg.textContent = message;
+            toast.style.background = type === 'success' ? '#28a745' : '#dc3545';
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3500);
+        }
+
+        // Função para formatar data ISO string para envio API
+        function getISOString() {
+            return new Date().toISOString();
+        }
+        
+        // Exibição amigável
+        function getFriendlyDateTime() {
+            const now = new Date();
+            return now.toLocaleDateString('pt-PT') + ' às ' + now.toLocaleTimeString('pt-PT');
+        }
+
+        // Função para renderizar a lista
+        function renderList() {
+            listContainer.innerHTML = '';
+            itemCount.textContent = scannedItems.length;
+
+            if (scannedItems.length === 0) {
+                emptyState.style.display = 'flex';
+                btnSendApi.disabled = true;
+                btnSendApi.style.opacity = '0.5';
+            } else {
+                emptyState.style.display = 'none';
+                btnSendApi.disabled = false;
+                btnSendApi.style.opacity = '1';
+
+                // Renderiza do mais recente para o mais antigo
+                [...scannedItems].reverse().forEach(item => {
+                    const li = document.createElement('li');
+                    li.className = 'data-item';
+                    li.innerHTML = `
+                        <div class="item-info">
+                            <span class="item-code">${item.codigo}</span>
+                            <span class="item-time"><i data-lucide="clock" width="10" height="10" style="display:inline; margin-right:3px;"></i>${item.displayTime}</span>
+                        </div>
+                        <button class="btn-delete" onclick="removeItem('${item.id}')" title="Apagar item">
+                            <i data-lucide="x-circle" width="20" height="20"></i>
+                        </button>
+                    `;
+                    listContainer.appendChild(li);
+                });
+                lucide.createIcons();
+            }
+        }
+
+        // Adicionar novo código
+        function addCode(code) {
+            if (!code.trim()) return;
+
+            // Previne duplicidade imediata
+            if(scannedItems.some(item => item.codigo === code.trim())) {
+                showToast('Este código já foi lido!', 'error');
+                input.value = '';
+                input.focus();
+                return;
+            }
+
+            const newItem = {
+                id: Date.now().toString(),
+                codigo: code.trim(),
+                dataLeitura: getISOString(),
+                displayTime: getFriendlyDateTime()
+            };
+
+            scannedItems.push(newItem);
+            input.value = '';
+            input.focus(); 
+            renderList();
+        }
+
+        // Remover item específico
+        window.removeItem = function(id) {
+            scannedItems = scannedItems.filter(item => item.id !== id);
+            renderList();
+        };
+
+        // Evento: Submissão do formulário
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            addCode(input.value);
+        });
+
+        // Evento: Abrir Modal da Câmera
+        btnSimulateScan.addEventListener('click', () => {
+            cameraModal.style.display = 'flex';
+            lucide.createIcons();
+        });
+
+        // Evento: Fechar Modal da Câmera
+        btnCloseCamera.addEventListener('click', () => {
+            cameraModal.style.display = 'none';
+        });
+
+        // Evento: Botão Simular Captura no Modal
+        btnSimulateCapture.addEventListener('click', () => {
+            const randomCode = 'CTE' + Math.floor(Math.random() * 1000000000).toString().padStart(9, '0');
+            addCode(randomCode);
+            cameraModal.style.display = 'none';
+        });
+
+        // Evento: Limpar Tudo
+        btnClearAll.addEventListener('click', () => {
+            if (scannedItems.length === 0) return;
+            if (confirm('Tem a certeza que deseja apagar todas as leituras da tela?')) {
+                scannedItems = [];
+                renderList();
+                showToast('Lista limpa com sucesso!');
+                input.focus();
+            }
+        });
+
+        // Evento: Enviar por API POST
+        btnSendApi.addEventListener('click', async () => {
+            if (scannedItems.length === 0) return;
+            
+            btnSendApi.disabled = true;
+            btnSendApi.innerHTML = '<i data-lucide="loader" class="spin" width="20" height="20"></i> Enviando...';
+            lucide.createIcons();
+
+            const payload = {
+                itens: scannedItems.map(item => ({
+                    codigo: item.codigo,
+                    dataLeitura: item.dataLeitura
+                }))
+            };
+
+            try {
+                const response = await fetch('/api/coletas', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    scannedItems = [];
+                    renderList();
+                    showToast('Lote salvo e e-mail enviado com sucesso!');
+                } else {
+                    const errText = await response.text();
+                    console.error('Erro na API:', errText);
+                    showToast('Erro ao enviar dados para a API.', 'error');
+                }
+            } catch (error) {
+                console.error('Erro de rede:', error);
+                showToast('Erro de conexão ao enviar dados.', 'error');
+            } finally {
+                btnSendApi.disabled = false;
+                btnSendApi.innerHTML = '<i data-lucide="cloud-upload" width="20" height="20"></i> Finalizar e Enviar';
+                lucide.createIcons();
+                input.focus();
+            }
+        });
+
+        // Inicialização
+        renderList();
+        input.focus();
+        
+        // CSS injetado para animação de loading
+        const style = document.createElement('style');
+        style.innerHTML = `
+            .spin {
+                animation: spin 1s linear infinite;
+            }
+            @keyframes spin {
+                from { transform: rotate(0deg); }
+                to { transform: rotate(360deg); }
+            }
+        `;
+        document.head.appendChild(style);
+
+    </script>
+</body>
+</html>

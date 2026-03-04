@@ -1,0 +1,10 @@
+br\com\fachini\coleta\infrastructure\ColetaController.class
+br\com\fachini\coleta\domain\Coleta$ColetaBuilder.class
+br\com\fachini\coleta\domain\Coleta.class
+br\com\fachini\coleta\application\RegistrarColetaUseCase.class
+br\com\fachini\coleta\ColetaApplication.class
+br\com\fachini\coleta\domain\EmailService.class
+br\com\fachini\coleta\infrastructure\InMemoryColetaRepository.class
+br\com\fachini\coleta\domain\ItemColeta.class
+br\com\fachini\coleta\infrastructure\GmailEmailService.class
+br\com\fachini\coleta\domain\ColetaRepository.class
